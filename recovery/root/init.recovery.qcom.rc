@@ -1,5 +1,9 @@
 on init
     setprop sys.usb.configfs 1
+    # Realme's OTA is a partial_update payload: update_engine needs Virtual A/B enabled to accept it.
+    # TWRP's update_engine then skips snapshot creation for full payloads and writes the partitions directly.
+    setprop ro.virtual_ab.enabled true
+    setprop ro.virtual_ab.skip_snapshot_creation true
 
 on property:ro.boot.usbcontroller=*
     setprop sys.usb.controller ${ro.boot.usbcontroller}

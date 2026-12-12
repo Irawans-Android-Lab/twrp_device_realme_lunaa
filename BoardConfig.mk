@@ -54,6 +54,8 @@ BOARD_AVB_ENABLE := true
 BOARD_AVB_MAKE_VBMETA_IMAGE_ARGS += --flags 3
 
 # TWRP
+# Realme OTAs declare pre-device=RE54ABL1; this product is named lunaa.
+TARGET_OTA_ASSERT_DEVICE := RE54ABL1,RMX3363,RMX3360,lunaa
 RECOVERY_SDCARD_ON_DATA := true
 TW_THEME := portrait_hdpi
 TW_DEFAULT_BRIGHTNESS := 1000
