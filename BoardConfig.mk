@@ -105,6 +105,12 @@ BOOT_SECURITY_PATCH := 2024-07-05
 # the ROM ran with (os 12.0.0, patch 2024-07-05), independent of the system values above.
 BOARD_MKBOOTIMG_ARGS += --os_version 12.0.0 --os_patch_level 2024-07-05
 
+# The Oplus qseecom driver reads oplusboot.rpmb_enabled=0/1 from the kernel cmdline (the bootloader adds it on a normal
+# boot, not for this image); without it the kernel logs "fail to get oplusboot.rpmb_enabled in bootargs" and the keymaster TA
+# cannot use RPMB (generateKey fails with SECURE_HW_COMMUNICATION_FAILED). The ROM reports persist.vendor.rpmb.enable.state=1.
+# (BOARD_KERNEL_CMDLINE only reaches vendor_boot for header v3, which this tree does not build: pass it to mkbootimg.)
+BOARD_MKBOOTIMG_ARGS += --cmdline oplusboot.rpmb_enabled=1
+
 # Battery percentage: TWRP defaults to the health HAL, which is not running in this recovery.
 # Read /sys/class/power_supply/battery directly instead (works once the ADSP is up, see init.recovery.qcom.rc).
 TW_USE_LEGACY_BATTERY_SERVICES := true
