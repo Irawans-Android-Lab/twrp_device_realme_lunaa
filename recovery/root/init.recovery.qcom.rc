@@ -77,3 +77,15 @@ on boot
     start health-hal-2-1
     start servicemanager
     start vendor.qti.vibrator
+
+# FBE decryption comes from device/qcom/twrp-common (BOARD_USES_QCOM_FBE_DECRYPTION): prepdecrypt, qseecomd, the keymaster
+# and gatekeeper services (binaries bundled in recovery/root/system/bin) and the /dev/qseecom permissions. The only addition
+# is the QTI listener daemon the stock ROM starts at late-fs, started once qseecomd has registered its listeners.
+service vendor.keymasterd /vendor/bin/keymasterd
+    user root
+    group root system
+    disabled
+    seclabel u:r:recovery:s0
+
+on property:vendor.sys.listeners.registered=true
+    start vendor.keymasterd
