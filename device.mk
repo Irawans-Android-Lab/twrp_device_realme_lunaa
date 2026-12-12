@@ -43,3 +43,10 @@ PRODUCT_PACKAGES += \
     libgptutils
 
 PRODUCT_SHIPPING_API_LEVEL := 30
+
+# keystore2 (libkm_compat), TWRP's libtar and the QTI keymaster 4.1 service all link the HIDL keymaster libs; make sure
+# the recovery ramdisk carries them instead of relying on a dependency of some other module.
+PRODUCT_PACKAGES += \
+    android.hardware.keymaster@3.0.recovery \
+    android.hardware.keymaster@4.0.recovery \
+    android.hardware.keymaster@4.1.recovery
