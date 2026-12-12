@@ -29,6 +29,19 @@ on fs
     insmod /lib/modules/lunaa/adsp_loader_dlkm.ko
     write /sys/kernel/boot_adsp/boot 1
 
+# The ROM's FBE/metadata key is rollback-resistant: the keymaster TA keeps its counter in TrustZone secure storage,
+# which qseecomd serves from the persist partition at /mnt/vendor/persist (stock mounts it there). Without it the TA
+# fails begin() with INCOMPATIBLE_BLOCK_MODE (-8). Must be mounted before qseecomd starts.
+# Mount it at /persist (where TWRP expects it) and bind it to /mnt/vendor/persist: if only the latter were mounted
+# rw, TWRP's read-only size probe of /persist would fail with EBUSY ("Failed to mount '/persist'").
+on fs
+    mkdir /mnt/vendor 0755 system system
+    mkdir /persist 0771 system system
+    mkdir /mnt/vendor/persist 0771 system system
+    wait /dev/block/bootdevice/by-name/persist
+    mount ext4 /dev/block/bootdevice/by-name/persist /persist nosuid nodev noatime
+    mount none /persist /mnt/vendor/persist bind
+
 # TWRP's init.rc binds the configfs gadget only for adb/sideload/fastboot. TWRP's MTP mode sets
 # sys.usb.config=mtp,adb, which this kernel cannot serve (no USB_CONFIGFS_F_MTP), so bind adb only.
 on property:sys.usb.config=mtp,adb && property:sys.usb.ffs.ready=1 && property:sys.usb.configfs=1
