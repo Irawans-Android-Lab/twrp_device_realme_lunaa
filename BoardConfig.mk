@@ -56,6 +56,9 @@ BOARD_AVB_MAKE_VBMETA_IMAGE_ARGS += --flags 3
 # TWRP
 RECOVERY_SDCARD_ON_DATA := true
 TW_THEME := portrait_hdpi
+TW_DEFAULT_BRIGHTNESS := 1000
+TW_MAX_BRIGHTNESS := 2784
+TW_BRIGHTNESS_PATH := /sys/class/backlight/panel0-backlight/brightness
 TW_USE_TOOLBOX := true
 # Kernel has no MTP gadget function (no USB_CONFIGFS_F_MTP): MTP cannot work.
 TW_EXCLUDE_MTP := true
@@ -66,3 +69,8 @@ TW_EXTRA_LANGUAGES := true
 TARGET_USES_MKE2FS := true
 TARGET_RECOVERY_PIXEL_FORMAT := "RGBX_8888"
 TARGET_USE_CUSTOM_LUN_FILE_PATH := /config/usb_gadget/g1/functions/mass_storage.0/lun.%d/file
+TW_NO_SCREEN_BLANK := true
+# Punch-hole camera at x72-139, y39-106 on the 1080x2400 panel (stock ro.oppo.screenhole.positon):
+# shift the whole GUI below it.
+TW_Y_OFFSET := 110
+TW_H_OFFSET := -110
