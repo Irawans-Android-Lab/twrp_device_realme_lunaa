@@ -57,6 +57,8 @@ BOARD_AVB_MAKE_VBMETA_IMAGE_ARGS += --flags 3
 RECOVERY_SDCARD_ON_DATA := true
 TW_THEME := portrait_hdpi
 TW_USE_TOOLBOX := true
+# Kernel has no MTP gadget function (no USB_CONFIGFS_F_MTP): MTP cannot work.
+TW_EXCLUDE_MTP := true
 TW_INCLUDE_NTFS_3G := true
 TW_INCLUDE_FASTBOOTD := true
 TW_HAS_NO_RECOVERY_PARTITION := true
