@@ -60,6 +60,8 @@ TW_DEFAULT_BRIGHTNESS := 1000
 TW_MAX_BRIGHTNESS := 2784
 TW_BRIGHTNESS_PATH := /sys/class/backlight/panel0-backlight/brightness
 TW_USE_TOOLBOX := true
+TWRP_INCLUDE_LOGCAT := true
+TARGET_USES_LOGD := true
 # Kernel has no MTP gadget function (no USB_CONFIGFS_F_MTP): MTP cannot work.
 TW_EXCLUDE_MTP := true
 TW_INCLUDE_NTFS_3G := true
