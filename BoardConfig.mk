@@ -84,3 +84,19 @@ TW_CUSTOM_CPU_TEMP_PATH := /sys/class/thermal/thermal_zone46/temp
 # Battery percentage: TWRP defaults to the health HAL, which is not running in this recovery.
 # Read /sys/class/power_supply/battery directly instead (works once the ADSP is up, see init.recovery.qcom.rc).
 TW_USE_LEGACY_BATTERY_SERVICES := true
+
+# Tap haptics: ship the QTI AIDL vibrator HAL (InputFFDevice on qcom-hv-haptics) and let TWRP call it.
+# FQNAME defaults to IVibrator/default, which is what vendor.qti.hardware.vibrator.service registers.
+TW_SUPPORT_INPUT_AIDL_HAPTICS := true
+# qcom-hv-haptics ignores the effect length and keeps buzzing until the next effect/stop, so TWRP must call off().
+TW_SUPPORT_INPUT_AIDL_HAPTICS_FIX_OFF := true
+TW_RECOVERY_ADDITIONAL_RELINK_VENDOR_HW_BINARY_FILES += \
+    $(TARGET_OUT_VENDOR_EXECUTABLES)/hw/vendor.qti.hardware.vibrator.service
+TW_RECOVERY_ADDITIONAL_RELINK_LIBRARY_FILES += \
+    $(TARGET_OUT_VENDOR_SHARED_LIBRARIES)/vendor.qti.hardware.vibrator.impl.so \
+    $(TARGET_OUT_VENDOR_SHARED_LIBRARIES)/libqtivibratoreffect.so \
+    $(TARGET_OUT_SHARED_LIBRARIES)/android.hardware.vibrator-V1-ndk_platform.so
+TARGET_RECOVERY_DEVICE_MODULES += \
+    vendor.qti.hardware.vibrator.service \
+    vendor.qti.hardware.vibrator.impl \
+    libqtivibratoreffect

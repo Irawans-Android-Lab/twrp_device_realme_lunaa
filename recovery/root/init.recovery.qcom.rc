@@ -41,7 +41,18 @@ on property:sys.usb.config=mtp,adb && property:sys.usb.ffs.ready=1 && property:s
 on boot
     start boot-hal-1-0
 
+# Tap haptics: AIDL HALs register with the binder servicemanager (defined by TWRP's servicemanager.rc
+# because TW_INCLUDE_CRYPTO_FBE is set). Start it here and then the QTI vibrator HAL (drives the
+# qcom-hv-haptics FF device).
+service vendor.qti.vibrator /vendor/bin/hw/vendor.qti.hardware.vibrator.service
+    user root
+    group root input system
+    disabled
+    seclabel u:r:recovery:s0
+
 # fastbootd blocks on android.hardware.health@2.0::IHealth/default before it opens its USB endpoints,
 # so without a health HAL the PC never sees the fastboot gadget. TWRP ships the service disabled.
 on boot
     start health-hal-2-1
+    start servicemanager
+    start vendor.qti.vibrator

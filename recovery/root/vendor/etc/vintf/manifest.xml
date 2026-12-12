@@ -1,3 +1,8 @@
 <manifest version="1.0" type="device">
     <!-- Other HALs come from the fragments in manifest/ (shipped by TWRP). -->
+    <!-- QTI vibrator HAL (vendor.qti.hardware.vibrator.service): TWRP calls it for tap haptics. -->
+    <hal format="aidl">
+        <name>android.hardware.vibrator</name>
+        <fqname>IVibrator/default</fqname>
+    </hal>
 </manifest>
