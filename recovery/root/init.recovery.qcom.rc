@@ -5,6 +5,9 @@ on init
     # prepdecrypt would copy ro.vendor.build.security_patch from the vendor image's build.prop (2024-07-05), but the ported ROM
     # runs with 2026-10-01 and its keys are bound to that: keep the patch levels BoardConfig.mk sets (they equal the ROM's).
     setprop prepdecrypt.setpatch false
+    # The ROM's vendor build.prop sets this; TWRP never loads it. Without it the QTI gatekeeper HAL goes through the secure
+    # processor (spu_init -> ion_alloc on heap 14 fails with ENODEV -> abort), so every lock-screen credential check crashes it.
+    setprop vendor.gatekeeper.disable_spu true
     # Realme's OTA is a partial_update payload: update_engine needs Virtual A/B enabled to accept it.
     # TWRP's update_engine then skips snapshot creation for full payloads and writes the partitions directly.
     setprop ro.virtual_ab.enabled true
