@@ -9,6 +9,20 @@ on fs
     wait /dev/block/platform/soc/${ro.boot.bootdevice}
     symlink /dev/block/platform/soc/${ro.boot.bootdevice} /dev/block/bootdevice
 
+# Battery/charger: the Oplus charger path (pmic_glink, adsp_voocphy) needs the ADSP running.
+# ueventd serves the ADSP firmware from /firmware/image, so mount the modem partition there,
+# load the audio/ADSP loader modules (stock vendor_boot only ships msm_drm.ko) and boot the ADSP.
+on fs
+    mkdir /firmware 0771 system system
+    wait /dev/block/bootdevice/by-name/modem${ro.boot.slot_suffix}
+    mount vfat /dev/block/bootdevice/by-name/modem${ro.boot.slot_suffix} /firmware ro
+    insmod /lib/modules/lunaa/q6_pdr_dlkm.ko
+    insmod /lib/modules/lunaa/q6_notifier_dlkm.ko
+    insmod /lib/modules/lunaa/snd_event_dlkm.ko
+    insmod /lib/modules/lunaa/apr_dlkm.ko
+    insmod /lib/modules/lunaa/adsp_loader_dlkm.ko
+    write /sys/kernel/boot_adsp/boot 1
+
 # TWRP's init.rc binds the configfs gadget only for adb/sideload/fastboot. TWRP's MTP mode sets
 # sys.usb.config=mtp,adb, which this kernel cannot serve (no USB_CONFIGFS_F_MTP), so bind adb only.
 on property:sys.usb.config=mtp,adb && property:sys.usb.ffs.ready=1 && property:sys.usb.configfs=1

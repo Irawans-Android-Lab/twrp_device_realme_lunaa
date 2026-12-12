@@ -74,3 +74,6 @@ TW_NO_SCREEN_BLANK := true
 # shift the whole GUI below it.
 TW_Y_OFFSET := 110
 TW_H_OFFSET := -110
+# Battery percentage: TWRP defaults to the health HAL, which is not running in this recovery.
+# Read /sys/class/power_supply/battery directly instead (works once the ADSP is up, see init.recovery.qcom.rc).
+TW_USE_LEGACY_BATTERY_SERVICES := true
