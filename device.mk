@@ -50,3 +50,8 @@ PRODUCT_PACKAGES += \
     android.hardware.keymaster@3.0.recovery \
     android.hardware.keymaster@4.0.recovery \
     android.hardware.keymaster@4.1.recovery
+
+# Common Qualcomm TWRP decryption (device/qcom/twrp-common): prepdecrypt + service rc files.
+PRODUCT_PACKAGES += \
+    qcom_decrypt \
+    qcom_decrypt_fbe
