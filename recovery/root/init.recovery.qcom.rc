@@ -2,6 +2,9 @@ import /init.recovery.qcom_decrypt.rc
 
 on init
     setprop sys.usb.configfs 1
+    # prepdecrypt would copy ro.vendor.build.security_patch from the vendor image's build.prop (2024-07-05), but the ported ROM
+    # runs with 2026-10-01 and its keys are bound to that: keep the patch levels BoardConfig.mk sets (they equal the ROM's).
+    setprop prepdecrypt.setpatch false
     # Realme's OTA is a partial_update payload: update_engine needs Virtual A/B enabled to accept it.
     # TWRP's update_engine then skips snapshot creation for full payloads and writes the partitions directly.
     setprop ro.virtual_ab.enabled true

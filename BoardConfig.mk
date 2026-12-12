@@ -92,6 +92,19 @@ TW_INCLUDE_CRYPTO := true
 TW_INCLUDE_CRYPTO_FBE := true
 TW_INCLUDE_FBE_METADATA_DECRYPT := true
 BOARD_USES_METADATA_PARTITION := true
+# Keymaster only accepts the ROM's FBE key blob as-is when the OS/vendor patch level we report equals the one the ROM
+# created/upgraded it with; anything newer makes it answer KEY_REQUIRES_UPGRADE (-62) and the upgrade then fails
+# (-8), so metadata decryption fails. Match the ported ROM (RMX3853 A16: ro.build.version.security_patch and
+# ro.vendor.build.security_patch both 2026-10-01); the boot patch level comes from the stock boot header (2024-07-05).
+PLATFORM_VERSION := 16
+PLATFORM_VERSION_LAST_STABLE := $(PLATFORM_VERSION)
+PLATFORM_SECURITY_PATCH := 2026-10-01
+VENDOR_SECURITY_PATCH := 2026-10-01
+BOOT_SECURITY_PATCH := 2024-07-05
+# The bootloader derives keymaster's boot patch level from the boot image header: keep it identical to the stock boot.img
+# the ROM ran with (os 12.0.0, patch 2024-07-05), independent of the system values above.
+BOARD_MKBOOTIMG_ARGS += --os_version 12.0.0 --os_patch_level 2024-07-05
+
 # Battery percentage: TWRP defaults to the health HAL, which is not running in this recovery.
 # Read /sys/class/power_supply/battery directly instead (works once the ADSP is up, see init.recovery.qcom.rc).
 TW_USE_LEGACY_BATTERY_SERVICES := true
