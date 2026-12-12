@@ -105,6 +105,10 @@ BOOT_SECURITY_PATCH := 2024-07-05
 # the ROM ran with (os 12.0.0, patch 2024-07-05), independent of the system values above.
 BOARD_MKBOOTIMG_ARGS += --os_version 12.0.0 --os_patch_level 2024-07-05
 
+# TWRP otherwise adds twrpfastboot=1 to the boot cmdline, which disables first-stage init's switch to the installed
+# ROM on a normal boot (ForceNormalBoot) and always lands in TWRP. We want boot_a to boot the ROM unless recovery is requested.
+TW_NO_FASTBOOT_BOOT := true
+
 # The Oplus qseecom driver reads oplusboot.rpmb_enabled=0/1 from the kernel cmdline (the bootloader adds it on a normal
 # boot, not for this image); without it the kernel logs "fail to get oplusboot.rpmb_enabled in bootargs" and the keymaster TA
 # cannot use RPMB (generateKey fails with SECURE_HW_COMMUNICATION_FAILED). The ROM reports persist.vendor.rpmb.enable.state=1.
