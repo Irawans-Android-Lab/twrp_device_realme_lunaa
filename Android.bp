@@ -1,0 +1,21 @@
+soong_namespace {
+    imports: [
+        "hardware/qcom/bootctrl",
+        "device/qcom/common/gpt-utils",
+    ],
+}
+
+// Qualcomm GPT helper used by the legacy boot-control HAL (flips the real A/B slot bits).
+cc_library_shared {
+    name: "libgptutils",
+    defaults: ["libgptutils_defaults"],
+    vendor: true,
+}
+
+// Legacy bootctrl HAL module (hw_get_module("bootctrl") picks bootctrl.<ro.board.platform>).
+cc_library_shared {
+    name: "bootctrl.lahaina",
+    defaults: ["bootctrl_hal_defaults"],
+    shared_libs: ["libgptutils"],
+    recovery_available: true,
+}

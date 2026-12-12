@@ -1,0 +1,3 @@
+<manifest version="1.0" type="device">
+    <!-- Other HALs come from the fragments in manifest/ (shipped by TWRP). -->
+</manifest>

@@ -24,4 +24,22 @@ PRODUCT_PACKAGES += \
 
 PRODUCT_PACKAGES_DEBUG += update_engine_client
 
+PRODUCT_SOONG_NAMESPACES += \
+    device/realme/lunaa \
+    hardware/qcom/bootctrl \
+    device/qcom/common/gpt-utils
+
+# Slot control: AOSP boot 1.0 HAL wraps the legacy bootctrl module (see Android.bp); no fstab needed
+PRODUCT_PACKAGES += \
+    android.hardware.boot@1.0-impl \
+    android.hardware.boot@1.0-impl.recovery \
+    android.hardware.boot@1.0-service \
+    android.hardware.boot@1.1 \
+    android.hardware.boot@1.1.recovery \
+    android.hardware.boot@1.2 \
+    android.hardware.boot@1.2.recovery \
+    bootctrl.lahaina \
+    bootctrl.lahaina.recovery \
+    libgptutils
+
 PRODUCT_SHIPPING_API_LEVEL := 30

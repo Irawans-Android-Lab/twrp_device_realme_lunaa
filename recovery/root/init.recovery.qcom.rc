@@ -36,6 +36,11 @@ on property:sys.usb.config=mtp,adb && property:sys.usb.ffs.ready=1 && property:s
     write /config/usb_gadget/g1/UDC ${sys.usb.controller}
     setprop sys.usb.state ${sys.usb.config}
 
+# A/B: update_engine_sideload needs the boot-control HAL. TWRP ships the service but leaves it disabled.
+# Boot 1.0 HAL -> legacy bootctrl.lahaina (Qualcomm GPT slot bits).
+on boot
+    start boot-hal-1-0
+
 # fastbootd blocks on android.hardware.health@2.0::IHealth/default before it opens its USB endpoints,
 # so without a health HAL the PC never sees the fastboot gadget. TWRP ships the service disabled.
 on boot
